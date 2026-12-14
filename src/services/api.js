@@ -1,8 +1,10 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const RAW_API_URL = import.meta.env.VITE_API_URL;
 
-if (!API_URL) {
-    throw new Error("Missing VITE_API_URL in frontend/.env");
+if (!RAW_API_URL) {
+    throw new Error("Missing VITE_API_URL in environment variables");
 }
+
+const API_URL = RAW_API_URL.replace(/\/+$/, "");
 
 export async function predictMentalHealth(studentData) {
     const response = await fetch(`${API_URL}/predict`, {
